@@ -1,0 +1,284 @@
+/* Hakkında */
+"about.acknowledgements" = "Güncellemeler Sparkle ile sağlanır.";
+"about.privacy" = "Düzenler Mac’inizde saklanır. Deskset hesap veya analiz hizmeti kullanmaz.";
+"about.tagline" = "Pencerelerinizi, masaüstlerinizi ve ekranlarınızı düzen olarak kaydedin, tek kısayolla geri getirin.";
+"about.version" = "Sürüm %1$@ (%2$@)";
+"about.website" = "Web Sitesi";
+
+/* Bildirim şeritleri */
+"banner.applied" = "“%@” hazır.";
+"banner.appliedWithProblems" = "“%@” uygulandı ama bazı pencerelerde sorun var:";
+"banner.autoApplied" = "Ekranlar değişti, “%@” uygulandı.";
+"banner.applying" = "“%@” uygulanıyor…";
+"banner.backupRestored" = "Düzenleriniz %@ tarihli yedekten geri yüklendi.";
+"banner.corruptRecovered" = "Düzen dosyanız okunamadı. Dosya kenara alındı ve yenisi oluşturuldu. Düzenlerinizi geri almak için Ayarlar’dan bir yedeği geri yükleyin. Okunamayan dosya:";
+"banner.dismiss" = "Kapat";
+"banner.displayMismatch" = "“%1$@” %2$ld ekranla kaydedildi ama şu an yalnızca %3$ld ekran bağlı. Diğer ekranları bağlayıp tekrar deneyin.";
+"banner.exported" = "%ld düzen dışa aktarıldı.";
+"banner.exportFailed" = "Dosya kaydedilemedi. Başka bir konum seçip tekrar deneyin.";
+"banner.grantAccessibilityToApply" = "Erişilebilirlik iznini verdiğinizde düzen otomatik olarak uygulanacak.";
+"banner.importDroppedShortcuts" = "%ld kısayol zaten kullanımda olduğu için boş bırakıldı.";
+"banner.imported" = "%ld düzen içe aktarıldı.";
+"banner.noMatchingLayout" = "Bağlı %ld ekrana uyan bir düzen yok. Pencerelerinizi yerleştirip bu ekranlar için bir düzen kaydedin.";
+"banner.nothingToSave" = "Kaydedilecek uygulama penceresi bulunamadı. Önce istediğiniz uygulamaları açın.";
+"banner.nothingToUndo" = "Geri alınacak bir şey yok.";
+"banner.saved" = "“%@” kaydedildi.";
+"banner.saveFirst" = "Önce bir düzen kaydedin.";
+"banner.undo" = "Geri Al";
+"banner.undoDisplaysChanged" = "“%@” uygulandıktan sonra ekranlarınız değişti; önceki pencereler geri getirilemiyor.";
+"banner.undoExpired" = "Geri alma, düzen uygulandıktan sonra %ld dakika boyunca kullanılabilir.";
+"banner.undoing" = "Pencereler “%@” öncesindeki hâline getiriliyor…";
+"banner.undone" = "Pencereler “%@” öncesindeki hâline döndü.";
+"banner.undoneWithProblems" = "“%@” öncesindeki pencereler geri getirildi ama bazılarında sorun var:";
+"banner.updated" = "“%@” mevcut pencerelerinizle güncellendi.";
+
+/* Ortak */
+"common.cancel" = "Vazgeç";
+"common.save" = "Kaydet";
+
+/* Düzen ayrıntıları */
+"detail.appLaunchIfNeeded" = "Açık Değilse Başlat";
+"detail.appNotLaunched" = "Bu düzen uygulamayı açmaz; yalnızca zaten açıksa yerleştirir.";
+"detail.appOptions" = "Uygulama seçenekleri";
+"detail.appRemove" = "Düzenden Çıkar";
+"detail.apps" = "Uygulamalar";
+"detail.more" = "Diğer";
+"detail.preview" = "Önizleme";
+"detail.shortcut" = "Kısayol";
+"detail.summary" = "%1$ld uygulama · %2$ld ekran · %3$ld masaüstü · Güncelleme: %4$@";
+
+/* Boş durum */
+
+/* Hatalar */
+"error.applicationNotFound" = "Bu uygulama artık bu düzende yok.";
+"error.backupUnreadable" = "Bu yedek okunamadı. Mevcut düzenleriniz değişmedi.";
+"error.duplicateName" = "Bu adda başka bir düzen zaten var. Farklı bir ad seçin.";
+"error.emptyName" = "Bir ad girin.";
+"error.generic" = "Bir sorun oluştu. Tekrar deneyin.";
+"error.importEmpty" = "Bu dosyada hiç düzen yok.";
+"error.importNewerVersion" = "Bu dosya uygulamanın daha yeni bir sürümüyle oluşturulmuş. Uygulamayı güncelleyip tekrar deneyin.";
+"error.importUnrecognized" = "Bu dosya bir düzen dışa aktarımı değil. Bu uygulamadan dışa aktarılmış bir dosya seçin.";
+"error.lastApplication" = "Bir düzende en az bir uygulama olmalı. Düzeni tamamen kaldırmak istiyorsanız silin.";
+"error.layoutNotFound" = "Bu düzen artık mevcut değil.";
+
+"layout.copySuffix" = "kopya";
+
+/* Ana menü */
+"mainMenu.close" = "Kapat";
+"mainMenu.copy" = "Kopyala";
+"mainMenu.cut" = "Kes";
+"mainMenu.edit" = "Düzen";
+"mainMenu.file" = "Dosya";
+"mainMenu.hide" = "%@ Uygulamasını Gizle";
+"mainMenu.hideOthers" = "Diğerlerini Gizle";
+"mainMenu.minimize" = "Simge Durumuna Küçült";
+"mainMenu.paste" = "Yapıştır";
+"mainMenu.redo" = "Yinele";
+"mainMenu.selectAll" = "Tümünü Seç";
+"mainMenu.undo" = "Geri Al";
+"mainMenu.window" = "Pencere";
+
+/* Yönetici */
+"manager.apply" = "Uygula";
+"manager.delete" = "Sil";
+"manager.deleteConfirmMessage" = "Bu işlem geri alınamaz.";
+"manager.deleteConfirmTitle" = "“%@” silinsin mi?";
+"manager.duplicate" = "Çoğalt";
+"manager.export" = "Dışa Aktar…";
+"manager.exportAll" = "Tüm Düzenleri Dışa Aktar…";
+"manager.exportDefaultName" = "%@ Düzenleri";
+"manager.import" = "Düzenleri İçe Aktar…";
+"manager.importExport" = "İçe ve Dışa Aktar";
+"manager.importMessage" = "Bu uygulamadan dışa aktarılmış bir düzen dosyası seçin.";
+"manager.layouts" = "Düzenler";
+"manager.rename" = "Yeniden Adlandır";
+"manager.sidebarEmpty" = "Kaydettiğiniz düzenler burada görünür.";
+
+/* Menü çubuğu menüsü */
+"menu.about" = "%@ Hakkında";
+"menu.applyMatching" = "Bu Ekranlara Uyan Düzeni Uygula: %@";
+"menu.checkForUpdates" = "Güncellemeleri Denetle…";
+"menu.donate" = "Bana Bir Kahve Ismarla";
+"menu.grantAccessibility" = "Erişilebilirlik İznini Ver…";
+"menu.layoutsHeader" = "Düzenler";
+"menu.layoutTooltip" = "%ld uygulama";
+"menu.manage" = "Düzenleri Yönet…";
+"menu.needsDisplays" = "(%ld ekran)";
+"menu.noLayouts" = "Kayıtlı Düzen Yok";
+"menu.noMatchingLayout" = "%ld Ekrana Uyan Düzen Yok";
+"menu.quit" = "%@ Uygulamasından Çık";
+"menu.saveCurrent" = "Mevcut Düzeni Kaydet…";
+"menu.settings" = "Ayarlar…";
+"menu.undo" = "Geri Al: “%@”";
+"menu.undoUnavailable" = "Son Düzeni Geri Al";
+
+/* Yeni düzen */
+"new.captured" = "Açık pencerelerinizde %ld uygulama bulundu:";
+"new.defaultName" = "Düzenim";
+"new.message" = "Şu anda açık olan her şey kaydedilir: her uygulamanın hangi ekranda ve masaüstünde olduğu ve pencere boyutu.";
+"new.namePlaceholder" = "Düzen adı";
+"new.recapture" = "Yeniden Tara";
+"new.title" = "Mevcut Düzeni Kaydet";
+
+/* İlk açılış */
+"onboarding.accessibilityGranted" = "İzin verildi. Her şey hazır.";
+"onboarding.accessibilityHint" = "İzin Ver’e tıklayın, ardından açılan listede %@ seçeneğini açın.";
+"onboarding.accessibilityMessage" = "%@ diğer uygulamaların pencerelerini taşır ve boyutlandırır. macOS bunun için Gizlilik ve Güvenlik → Erişilebilirlik bölümünden bir kez izin vermenizi ister.";
+"onboarding.accessibilityTitle" = "Pencere denetimine izin verin";
+"onboarding.back" = "Geri";
+"onboarding.continue" = "Devam";
+"onboarding.doneMessage" = "Düzenleri uygulamak ve yönetmek için menü çubuğu simgesini kullanın. Sık kullandığınız düzenlere Düzenleri Yönet penceresinden bir kısayol atayın.";
+"onboarding.doneTitle" = "Hazırsınız";
+"onboarding.feature1" = "Uygulamaları tüm ekranlarda ve masaüstlerinde hatırlar";
+"onboarding.feature2" = "Her düzene her yerden çalışan bir kısayol";
+"onboarding.feature3" = "Özel ve çevrimdışı; verileriniz bu Mac’te kalır";
+"onboarding.finish" = "Başla";
+"onboarding.firstLayoutMessage" = "Uygulamalarınızı çalışmayı sevdiğiniz şekilde yerleştirin: her birini kendi ekranına ve masaüstüne koyup pencereleri boyutlandırın. Sonra buradan kaydedin.";
+"onboarding.firstLayoutTitle" = "İlk düzeninizi kaydedin";
+"onboarding.missionControlMessage" = "Uygulamaların her seferinde doğru masaüstüne gitmesi için Sistem Ayarları → Masaüstü ve Dock’taki iki Mission Control ayarını değiştirin.";
+"onboarding.missionControlTitle" = "Masaüstlerini sıralı tutun";
+"onboarding.saveNow" = "Düzeni Kaydet";
+"onboarding.skip" = "Atla";
+"onboarding.welcomeMessage" = "Mükemmel çalışma alanınız bir kısayol uzağınızda.";
+"onboarding.welcomeTitle" = "%@ uygulamasına hoş geldiniz";
+"onboarding.windowTitle" = "%@ uygulamasına hoş geldiniz";
+
+/* İzinler */
+"permission.bannerMessage" = "%@ pencereleri düzenleyebilmek için Erişilebilirlik iznine ihtiyaç duyuyor.";
+"permission.grant" = "İzin Ver…";
+
+/* Önizleme */
+"preview.desktop" = "Masaüstü %ld";
+"preview.display" = "Ekran %ld";
+"preview.empty" = "Bu düzende uygulama yok.";
+
+/* Uygulama sırasında oluşan sorunlar */
+"problem.accessibility" = "Erişilebilirlik izni kapalı. Ayarlar’dan izin verip tekrar uygulayın.";
+"problem.appNotInstalled" = "%@ bu Mac’te yüklü değil.";
+"problem.appNotRunning" = "%@ açılamadı.";
+"problem.desktopActivation" = "%@ için masaüstüne geçilemedi.";
+"problem.desktopCreation" = "Eksik masaüstleri eklenemedi. Mission Control’den ekleyip tekrar uygulayın.";
+"problem.desktopAssignment" = "%@ kendi masaüstüne taşınamadı.";
+"problem.noScreens" = "Hiç ekran bulunamadı.";
+"problem.screenMissing" = "%@ için kullanılan ekran bağlı değil.";
+"problem.spacesUnavailable" = "Bu macOS sürümünde masaüstü denetimi kullanılamıyor; pencereler bulundukları masaüstünde düzenlendi.";
+"problem.windowNotFound" = "%@ uygulamasının düzenlenecek açık penceresi yok.";
+
+"rename.title" = "Düzeni Yeniden Adlandır";
+
+/* Gereksinimler */
+"requirement.accessibility" = "Erişilebilirlik";
+"requirement.accessibilityDetail" = "%@ uygulamasının pencereleri taşıyıp boyutlandırmasına izin verir.";
+"requirement.fixedOrder" = "Masaüstleri sabit sırada kalsın";
+"requirement.fixedOrderDetail" = "“Space’leri son kullanıma göre otomatik olarak yeniden düzenle” seçeneğini kapatın.";
+"requirement.openSettings" = "Ayarları Aç";
+"requirement.recheck" = "Yeniden Denetle";
+"requirement.separateSpaces" = "Her ekranın ayrı masaüstleri olsun";
+"requirement.separateSpacesDetail" = "“Ekranların ayrı Space’leri olsun” seçeneğini açın. Değişikliğin geçerli olması için oturumu kapatıp yeniden açın.";
+
+/* Ayarlar */
+"settings.automation" = "Otomasyon";
+"settings.automationHelp" = "Kestirmeler, Raycast, Alfred veya bir betikten bu URL’yi açarak bir düzeni uygulayabilirsiniz:";
+"settings.autoApplyOnDisplayChange" = "Ekranlar değişince otomatik uygula";
+"settings.autoApplyOnDisplayChangeHelp" = "Bir ekran taktığınızda ya da çıkardığınızda, kısa bir süre sonra tam olarak bu ekranlarla kaydedilmiş düzen uygulanır. Böyle bir düzen yoksa hiçbir şey olmaz.";
+"settings.autoUpdate" = "Güncellemeleri otomatik olarak denetle";
+"settings.backupItem" = "%1$@ — %2$ld düzen";
+"settings.backupsHelp" = "Düzenleriniz değiştiğinde en fazla 10 dakikada bir otomatik yedeklenir. Son 10 yedek saklanır.";
+"settings.copyDiagnostics" = "Tanılama Bilgisini Kopyala";
+"settings.data" = "Veri ve Yedekler";
+"settings.dataHelp" = "Düzenler yerel olarak bir JSON dosyasında saklanır.";
+"settings.diagnosticsCopied" = "Kopyalandı. Destek talebinize yapıştırabilirsiniz.";
+"settings.diagnosticsHelp" = "Destek talepleri için: sürümler, ayarlar ve sayılar. Düzen ya da uygulama adı içermez, hiçbir yere gönderilmez.";
+"settings.general" = "Genel";
+"settings.launchAtLogin" = "Oturum açıldığında başlat";
+"settings.loginItemNeedsApproval" = "Tamamlamak için uygulamayı Giriş Öğeleri’nde onaylayın.";
+"settings.matching" = "Bu ekranlara uyan düzen";
+"settings.matchingHelp" = "Bu kısayol, bağlı ekranlara en iyi uyan düzeni uygular. Tam olarak bu ekranlarla kaydedilmiş düzen önceliklidir.";
+"settings.openLoginItems" = "Giriş Öğeleri’ni Aç";
+"settings.permissions" = "İzinler";
+"settings.restoreBackup" = "Yedekten Geri Yükle…";
+"settings.restoreConfirm" = "Geri Yükle";
+"settings.restoreConfirmMessage" = "Düzenleriniz, %1$@ tarihinde kaydedilen %2$ld düzenle değiştirilecek. Mevcut düzenleriniz önce yedeklenir; aynı menüden geri dönebilirsiniz.";
+"settings.restoreConfirmTitle" = "Düzenler bu yedekten geri yüklensin mi?";
+"settings.showBackups" = "Yedekleri Göster";
+"settings.showInFinder" = "Finder’da Göster";
+"settings.title" = "Ayarlar";
+"settings.updates" = "Güncellemeler";
+"settings.updatesManual" = "Bu derlemede otomatik güncellemeler kullanılamıyor.";
+"settings.version" = "Sürüm";
+
+/* Kısayollar */
+"shortcut.clear" = "Kısayolu kaldır";
+"shortcut.invalid" = "Yazmayı engellememesi için ⌘ veya ⌃ ekleyin (ya da bir işlev tuşu kullanın).";
+"shortcut.none" = "Kısayol Kaydet";
+"shortcut.recordHelp" = "Tıklayın, ardından tuş bileşimine basın. Esc ile vazgeçin, Delete ile kaldırın.";
+"shortcut.recording" = "Tuşlara basın…";
+"shortcut.takenBySystem" = "Bu kısayolu başka bir uygulama kullandığı için burada çalışmaz. Farklı bir kısayol seçin.";
+"shortcut.usedBy" = "Zaten “%@” tarafından kullanılıyor.";
+"shortcut.usedByMatching" = "Zaten “Bu ekranlara uyan düzen” için kullanılıyor.";
+
+/* Menü çubuğu durum satırı */
+"status.applied" = "“%@” uygulandı";
+"status.appliedWithProblems" = "%ld sorunla uygulandı";
+"status.autoApplied" = "Ekranlar değişti: “%@” uygulandı";
+"status.applying" = "Uygulanıyor…";
+"status.displayMismatch" = "“%@” bu ekranlara uymuyor";
+"status.needsAccessibility" = "Erişilebilirlik izni gerekiyor";
+"status.noLayouts" = "Başlamak için bir düzen kaydedin";
+"status.noMatchingLayout" = "Bu ekranlara uyan düzen yok";
+"status.ready" = "Hazır";
+"status.undone" = "“%@” geri alındı";
+"status.undoneWithProblems" = "%ld sorunla geri alındı";
+
+/* Manager header & sidebar */
+"sidebar.contents" = "%1$ld uygulama · %2$ld ekran";
+"sidebar.needsDisplays" = "%ld ekran gerekli";
+"sidebar.doesNotFit" = "Bağlı ekranlara uymuyor";
+"detail.mismatchTitle" = "%1$ld ekran gerekli — %2$ld bağlı";
+"detail.mismatchMessage" = "Ekranlar eşleşene kadar bu düzen uygulanmaz.";
+"detail.updatedJustNow" = "az önce";
+"detail.updatedOn" = "Güncelleme: %@";
+"detail.replaceWithWindows" = "Açık Pencerelerle Değiştir…";
+"detail.replaceConfirmTitle" = "“%@” şu an açık pencerelerle değiştirilsin mi?";
+"detail.replaceConfirmMessage" = "Uygulamaları ve pencere konumları değiştirilecek. Şu anki hali önce yedeklenir; Ayarlar’dan geri yükleyebilirsiniz.";
+"detail.replace" = "Değiştir";
+
+/* Preview & app list */
+"placement.bottomHalf" = "Alt yarı";
+"placement.bottomLeftQuarter" = "Sol alt çeyrek";
+"placement.bottomRightQuarter" = "Sağ alt çeyrek";
+"placement.centerThird" = "Orta üçte bir";
+"placement.custom" = "Özel boyut";
+"placement.fullScreen" = "Tam ekran";
+"placement.leftHalf" = "Sol yarı";
+"placement.leftThird" = "Sol üçte bir";
+"placement.leftTwoThirds" = "Sol üçte iki";
+"placement.rightHalf" = "Sağ yarı";
+"placement.rightThird" = "Sağ üçte bir";
+"placement.rightTwoThirds" = "Sağ üçte iki";
+"placement.topHalf" = "Üst yarı";
+"placement.topLeftQuarter" = "Sol üst çeyrek";
+"placement.topRightQuarter" = "Sağ üst çeyrek";
+
+/* Ayarlar */
+"settings.automationApply" = "Bu adlı düzeni uygular.";
+"settings.automationApplyMatching" = "Bağlı ekranlara uyan düzeni uygular.";
+"settings.automationSave" = "Mevcut düzeni kaydetmek için pencereyi açar.";
+"settings.automationUndo" = "Son uygulanan düzeni geri alır.";
+"settings.backups" = "Yedekler";
+"settings.backupsFolder" = "Yedek klasörü";
+"settings.copyURL" = "URL’yi Kopyala";
+"settings.diagnostics" = "Tanılama bilgisi";
+"settings.exportRow" = "Tüm düzenleri bir dosyaya kaydet";
+"settings.importRow" = "Bir dosyadan düzen ekle";
+"settings.layoutsFile" = "Düzen dosyası";
+"settings.matchingShortcut" = "Kısayol";
+"settings.restoreRow" = "Önceki bir sürüme dön";
+"settings.support" = "Destek";
+
+/* Ana pencere */
+"settings.displays" = "Ekranlar";
+"settings.about" = "Hakkında";
+"sidebar.search" = "Ara";
+"sidebar.noResults" = "Sonuç Yok";
+"about.supportDevelopment" = "Geliştirmeye destek olun";

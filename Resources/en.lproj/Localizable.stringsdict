@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>banner.displayMismatch</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>“%1$@” was saved with %2$#@saved@, but only %3$#@connected@ now. Connect the other displays and try again.</string>
+		<key>connected</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%3$ld is connected</string>
+			<key>other</key>
+			<string>%3$ld are connected</string>
+		</dict>
+		<key>saved</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%2$ld display</string>
+			<key>other</key>
+			<string>%2$ld displays</string>
+		</dict>
+	</dict>
+	<key>banner.exported</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Exported %#@layouts@.</string>
+		<key>layouts</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld layout</string>
+			<key>other</key>
+			<string>%ld layouts</string>
+		</dict>
+	</dict>
+	<key>banner.importDroppedShortcuts</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@shortcuts@</string>
+		<key>shortcuts</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld shortcut was already in use and was left empty.</string>
+			<key>other</key>
+			<string>%ld shortcuts were already in use and were left empty.</string>
+		</dict>
+	</dict>
+	<key>banner.imported</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Imported %#@layouts@.</string>
+		<key>layouts</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld layout</string>
+			<key>other</key>
+			<string>%ld layouts</string>
+		</dict>
+	</dict>
+	<key>banner.noMatchingLayout</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>No layout fits the %#@displays@. Arrange your windows and save a layout for them.</string>
+		<key>displays</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld connected display</string>
+			<key>other</key>
+			<string>%ld connected displays</string>
+		</dict>
+	</dict>
+	<key>banner.undoExpired</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Undo is available for %#@minutes@ after a layout is applied.</string>
+		<key>minutes</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld minute</string>
+			<key>other</key>
+			<string>%ld minutes</string>
+		</dict>
+	</dict>
+	<key>detail.mismatchTitle</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Needs %1$#@displays@ — %2$ld connected</string>
+		<key>displays</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%1$ld display</string>
+			<key>other</key>
+			<string>%1$ld displays</string>
+		</dict>
+	</dict>
+	<key>detail.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@apps@ · %2$#@displays@ · %3$#@desktops@ · Updated %4$@</string>
+		<key>apps</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%1$ld app</string>
+			<key>other</key>
+			<string>%1$ld apps</string>
+		</dict>
+		<key>desktops</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%3$ld desktop</string>
+			<key>other</key>
+			<string>%3$ld desktops</string>
+		</dict>
+		<key>displays</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%2$ld display</string>
+			<key>other</key>
+			<string>%2$ld displays</string>
+		</dict>
+	</dict>
+	<key>menu.layoutTooltip</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@apps@</string>
+		<key>apps</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld app</string>
+			<key>other</key>
+			<string>%ld apps</string>
+		</dict>
+	</dict>
+	<key>menu.needsDisplays</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>(%#@displays@)</string>
+		<key>displays</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld display</string>
+			<key>other</key>
+			<string>%ld displays</string>
+		</dict>
+	</dict>
+	<key>menu.noMatchingLayout</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>No Layout Fits %#@displays@</string>
+		<key>displays</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld Display</string>
+			<key>other</key>
+			<string>%ld Displays</string>
+		</dict>
+	</dict>
+	<key>new.captured</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@apps@ captured from your open windows:</string>
+		<key>apps</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld app</string>
+			<key>other</key>
+			<string>%ld apps</string>
+		</dict>
+	</dict>
+	<key>settings.backupItem</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$@ — %2$#@layouts@</string>
+		<key>layouts</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%2$ld layout</string>
+			<key>other</key>
+			<string>%2$ld layouts</string>
+		</dict>
+	</dict>
+	<key>settings.restoreConfirmMessage</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Your layouts will be replaced with the %2$#@layouts@ saved on %1$@. Your current layouts are backed up first, so you can switch back from the same menu.</string>
+		<key>layouts</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%2$ld layout</string>
+			<key>other</key>
+			<string>%2$ld layouts</string>
+		</dict>
+	</dict>
+	<key>sidebar.contents</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@apps@ · %2$#@displays@</string>
+		<key>apps</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%1$ld app</string>
+			<key>other</key>
+			<string>%1$ld apps</string>
+		</dict>
+		<key>displays</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%2$ld display</string>
+			<key>other</key>
+			<string>%2$ld displays</string>
+		</dict>
+	</dict>
+	<key>sidebar.needsDisplays</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Needs %#@displays@</string>
+		<key>displays</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld display</string>
+			<key>other</key>
+			<string>%ld displays</string>
+		</dict>
+	</dict>
+	<key>status.appliedWithProblems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Applied with %#@issues@</string>
+		<key>issues</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld issue</string>
+			<key>other</key>
+			<string>%ld issues</string>
+		</dict>
+	</dict>
+	<key>status.undoneWithProblems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Undone with %#@issues@</string>
+		<key>issues</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld issue</string>
+			<key>other</key>
+			<string>%ld issues</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

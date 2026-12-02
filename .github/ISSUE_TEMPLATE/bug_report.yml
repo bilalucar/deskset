@@ -1,0 +1,52 @@
+name: Bug report
+description: Report an ordinary, reproducible bug
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Do not include vulnerability details, layout files, backups, `.deskset` exports, system logs or personal information.
+        Deskset is maintained by volunteers; a response or fix is not guaranteed.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use example app and layout names.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Deskset and macOS versions
+      description: For a source build, include the commit if you know it.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Mac and displays
+      placeholder: Apple silicon, 2 displays
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic info (optional)
+      description: Settings → Data & Backups → Copy Diagnostic Info. Review the text before pasting it.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: This is not a security vulnerability, and I removed personal information.
+          required: true

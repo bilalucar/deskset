@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # enables pipefail
+
+jobs:
+  test:
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Toolchain versions
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Unit tests
+        run: swift test
+      - name: Localization keys
+        run: scripts/check-localizations.sh
+      - name: Localization format specifiers
+        run: scripts/check-format-specifiers.sh
+      - name: Build app bundle
+        run: scripts/build-app.sh
+      - name: Package DMG
+        run: scripts/make-dmg.sh
+      - name: Verify DMG and write checksum
+        run: |
+          dmgs=(dist/*.dmg)
+          [[ ${#dmgs[@]} -eq 1 && -f "${dmgs[0]}" ]]
+          dmg="${dmgs[0]}"
+          hdiutil verify "$dmg"
+
+          # Check the app users would install, not just the one in dist/.
+          mnt="$(mktemp -d)"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mnt" "$dmg"
+          trap 'hdiutil detach "$mnt" || hdiutil detach -force "$mnt"' EXIT
+          app="$mnt/Deskset.app"
+          [[ "$(readlink "$mnt/Applications")" == /Applications ]]
+
+          sparkle="$app/Contents/Frameworks/Sparkle.framework/Versions/B"
+          for binary in \
+            "$app/Contents/MacOS/Deskset" \
+            "$sparkle/Sparkle" \
+            "$sparkle/Autoupdate" \
+            "$sparkle/Updater.app/Contents/MacOS/Updater"; do
+            architectures="$(lipo -archs "$binary")"
+            echo "$binary: $architectures"
+            [[ " $architectures " == *" arm64 "* && " $architectures " == *" x86_64 "* ]]
+          done
+
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv "$app" 2>&1 | grep -Fx 'Signature=adhoc'
+          codesign -d -r- "$app" 2>&1 | grep -Fx 'designated => identifier "io.github.deskset"'
+          scripts/check-signing-identity.sh "$app"
+
+          licenses="$app/Contents/Resources/Licenses"
+          cmp LICENSE "$licenses/Deskset-LICENSE.txt"
+          cmp .build/artifacts/sparkle/Sparkle/LICENSE "$licenses/Sparkle-LICENSE.txt"
+
+          # Bare file name, so the checksum works in any download folder.
+          cd dist
+          name="$(basename "$dmg")"
+          shasum -a 256 "$name" > "$name.sha256"
+          shasum -a 256 -c "$name.sha256"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: Deskset-dmg
+          path: |
+            dist/*.dmg
+            dist/*.dmg.sha256
+          if-no-files-found: error

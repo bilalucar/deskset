@@ -1,0 +1,284 @@
+/* About */
+"about.acknowledgements" = "Updates powered by Sparkle.";
+"about.privacy" = "Layouts are stored on your Mac. Deskset has no accounts or analytics.";
+"about.tagline" = "Save your windows, desktops and displays as layouts and bring them back with one shortcut.";
+"about.version" = "Version %1$@ (%2$@)";
+"about.website" = "Website";
+
+/* Banners */
+"banner.applied" = "“%@” is ready.";
+"banner.appliedWithProblems" = "“%@” was applied, but some windows need attention:";
+"banner.autoApplied" = "Displays changed — applied “%@”.";
+"banner.applying" = "Applying “%@”…";
+"banner.backupRestored" = "Restored your layouts from the backup of %@.";
+"banner.corruptRecovered" = "Your layouts file couldn’t be read, so it was moved aside and a new one was started. To get your layouts back, restore a backup in Settings. The unreadable file:";
+"banner.dismiss" = "Dismiss";
+"banner.displayMismatch" = "“%1$@” was saved with %2$ld displays, but only %3$ld are connected now. Connect the other displays and try again.";
+"banner.exported" = "Exported %ld layouts.";
+"banner.exportFailed" = "The file couldn’t be saved. Choose another location and try again.";
+"banner.grantAccessibilityToApply" = "Allow Accessibility access and the layout will be applied automatically.";
+"banner.importDroppedShortcuts" = "%ld shortcuts were already in use and were left empty.";
+"banner.imported" = "Imported %ld layouts.";
+"banner.noMatchingLayout" = "No layout fits the %ld connected displays. Arrange your windows and save a layout for them.";
+"banner.nothingToSave" = "No app windows were found to save. Open the apps you want first.";
+"banner.nothingToUndo" = "There’s nothing to undo.";
+"banner.saved" = "Saved “%@”.";
+"banner.saveFirst" = "Save a layout first.";
+"banner.undo" = "Undo";
+"banner.undoDisplaysChanged" = "Your displays changed after “%@” was applied, so the earlier windows can’t be put back.";
+"banner.undoExpired" = "Undo is available for %ld minutes after a layout is applied.";
+"banner.undoing" = "Putting windows back to how they were before “%@”…";
+"banner.undone" = "Windows are back to how they were before “%@”.";
+"banner.undoneWithProblems" = "Windows from before “%@” were put back, but some need attention:";
+"banner.updated" = "Updated “%@” with your current windows.";
+
+/* Common */
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+
+/* Layout details */
+"detail.appLaunchIfNeeded" = "Open If Not Running";
+"detail.appNotLaunched" = "Not opened by this layout; arranged only if already running.";
+"detail.appOptions" = "App options";
+"detail.appRemove" = "Remove from Layout";
+"detail.apps" = "Apps";
+"detail.more" = "More";
+"detail.preview" = "Preview";
+"detail.shortcut" = "Shortcut";
+"detail.summary" = "%1$ld apps · %2$ld displays · %3$ld desktops · Updated %4$@";
+
+/* Empty state */
+
+/* Errors */
+"error.applicationNotFound" = "That app is no longer in this layout.";
+"error.backupUnreadable" = "That backup couldn’t be read. Your current layouts were not changed.";
+"error.duplicateName" = "Another layout already has that name. Choose a different one.";
+"error.emptyName" = "Enter a name.";
+"error.generic" = "Something went wrong. Try again.";
+"error.importEmpty" = "That file doesn’t contain any layouts.";
+"error.importNewerVersion" = "That file was made by a newer version of the app. Update the app and try again.";
+"error.importUnrecognized" = "That file isn’t a layout export. Choose a file exported from this app.";
+"error.lastApplication" = "A layout needs at least one app. To get rid of it, delete the layout instead.";
+"error.layoutNotFound" = "That layout no longer exists.";
+
+"layout.copySuffix" = "copy";
+
+/* Main menu */
+"mainMenu.close" = "Close";
+"mainMenu.copy" = "Copy";
+"mainMenu.cut" = "Cut";
+"mainMenu.edit" = "Edit";
+"mainMenu.file" = "File";
+"mainMenu.hide" = "Hide %@";
+"mainMenu.hideOthers" = "Hide Others";
+"mainMenu.minimize" = "Minimize";
+"mainMenu.paste" = "Paste";
+"mainMenu.redo" = "Redo";
+"mainMenu.selectAll" = "Select All";
+"mainMenu.undo" = "Undo";
+"mainMenu.window" = "Window";
+
+/* Manager */
+"manager.apply" = "Apply";
+"manager.delete" = "Delete";
+"manager.deleteConfirmMessage" = "This can’t be undone.";
+"manager.deleteConfirmTitle" = "Delete “%@”?";
+"manager.duplicate" = "Duplicate";
+"manager.export" = "Export…";
+"manager.exportAll" = "Export All Layouts…";
+"manager.exportDefaultName" = "%@ Layouts";
+"manager.import" = "Import Layouts…";
+"manager.importExport" = "Import & Export";
+"manager.importMessage" = "Choose a layout file exported from this app.";
+"manager.layouts" = "Layouts";
+"manager.rename" = "Rename";
+"manager.sidebarEmpty" = "Your saved layouts appear here.";
+
+/* Status bar menu */
+"menu.about" = "About %@";
+"menu.applyMatching" = "Apply Layout for These Displays: %@";
+"menu.checkForUpdates" = "Check for Updates…";
+"menu.donate" = "Buy Me a Coffee";
+"menu.grantAccessibility" = "Allow Accessibility Access…";
+"menu.layoutsHeader" = "Layouts";
+"menu.layoutTooltip" = "%ld apps";
+"menu.manage" = "Manage Layouts…";
+"menu.needsDisplays" = "(%ld displays)";
+"menu.noLayouts" = "No Saved Layouts";
+"menu.noMatchingLayout" = "No Layout Fits %ld Displays";
+"menu.quit" = "Quit %@";
+"menu.saveCurrent" = "Save Current Layout…";
+"menu.settings" = "Settings…";
+"menu.undo" = "Undo “%@”";
+"menu.undoUnavailable" = "Undo Last Layout";
+
+/* New layout */
+"new.captured" = "%ld apps captured from your open windows:";
+"new.defaultName" = "My Layout";
+"new.message" = "Everything that’s open now is captured: which display and desktop each app is on, and its window size.";
+"new.namePlaceholder" = "Layout name";
+"new.recapture" = "Capture Again";
+"new.title" = "Save Current Layout";
+
+/* Onboarding */
+"onboarding.accessibilityGranted" = "Access granted. You’re all set.";
+"onboarding.accessibilityHint" = "Click Allow, then turn on %@ in the list that opens.";
+"onboarding.accessibilityMessage" = "%@ moves and resizes other apps’ windows. macOS requires you to allow this once in Privacy & Security → Accessibility.";
+"onboarding.accessibilityTitle" = "Allow window control";
+"onboarding.back" = "Back";
+"onboarding.continue" = "Continue";
+"onboarding.doneMessage" = "Use the menu bar icon to apply and manage layouts. Give your favorites a shortcut in Manage Layouts.";
+"onboarding.doneTitle" = "You’re ready";
+"onboarding.feature1" = "Remembers apps across every display and desktop";
+"onboarding.feature2" = "One global shortcut per layout";
+"onboarding.feature3" = "Private and offline: your data stays on this Mac";
+"onboarding.finish" = "Get Started";
+"onboarding.firstLayoutMessage" = "Arrange your apps the way you like to work: put each one on its display and desktop and size the windows. Then save it here.";
+"onboarding.firstLayoutTitle" = "Save your first layout";
+"onboarding.missionControlMessage" = "To put apps on the right desktop every time, change two Mission Control settings in System Settings → Desktop & Dock.";
+"onboarding.missionControlTitle" = "Keep desktops in order";
+"onboarding.saveNow" = "Save Layout";
+"onboarding.skip" = "Skip";
+"onboarding.welcomeMessage" = "Your perfect workspace, one shortcut away.";
+"onboarding.welcomeTitle" = "Welcome to %@";
+"onboarding.windowTitle" = "Welcome to %@";
+
+/* Permissions */
+"permission.bannerMessage" = "%@ needs Accessibility access to arrange windows.";
+"permission.grant" = "Allow…";
+
+/* Preview */
+"preview.desktop" = "Desktop %ld";
+"preview.display" = "Display %ld";
+"preview.empty" = "This layout has no apps.";
+
+/* Problems while applying */
+"problem.accessibility" = "Accessibility access is off. Allow it in Settings, then apply again.";
+"problem.appNotInstalled" = "%@ isn’t installed on this Mac.";
+"problem.appNotRunning" = "%@ couldn’t be opened.";
+"problem.desktopActivation" = "Couldn’t switch to the desktop for %@.";
+"problem.desktopCreation" = "Couldn’t add the missing desktops. Add them in Mission Control and apply again.";
+"problem.desktopAssignment" = "Couldn’t move %@ to its desktop.";
+"problem.noScreens" = "No displays were found.";
+"problem.screenMissing" = "The display for %@ isn’t connected.";
+"problem.spacesUnavailable" = "Desktop control isn’t available on this macOS version; windows were arranged on their current desktops.";
+"problem.windowNotFound" = "%@ has no open window to arrange.";
+
+"rename.title" = "Rename Layout";
+
+/* Requirements */
+"requirement.accessibility" = "Accessibility";
+"requirement.accessibilityDetail" = "Lets %@ move and resize windows.";
+"requirement.fixedOrder" = "Keep desktops in a fixed order";
+"requirement.fixedOrderDetail" = "Turn off “Automatically rearrange Spaces based on most recent use”.";
+"requirement.openSettings" = "Open Settings";
+"requirement.recheck" = "Check Again";
+"requirement.separateSpaces" = "Separate desktops per display";
+"requirement.separateSpacesDetail" = "Turn on “Displays have separate Spaces”. Log out and back in for the change to take effect.";
+
+/* Settings */
+"settings.automation" = "Automation";
+"settings.automationHelp" = "Apply a layout from Shortcuts, Raycast, Alfred or a script by opening a URL:";
+"settings.autoApplyOnDisplayChange" = "Apply automatically when displays change";
+"settings.autoApplyOnDisplayChangeHelp" = "When you connect or disconnect a display, the layout saved for these exact displays is applied after a short wait. If there isn’t one, nothing happens.";
+"settings.autoUpdate" = "Check for updates automatically";
+"settings.backupItem" = "%1$@ — %2$ld layouts";
+"settings.backupsHelp" = "Your layouts are backed up automatically when they change, at most every 10 minutes. The last 10 backups are kept.";
+"settings.copyDiagnostics" = "Copy Diagnostic Info";
+"settings.data" = "Data & Backups";
+"settings.dataHelp" = "Layouts are stored locally in a JSON file.";
+"settings.diagnosticsCopied" = "Copied. Paste it into your support request.";
+"settings.diagnosticsHelp" = "For support requests: versions, settings and counts. No layout or app names, and nothing is sent.";
+"settings.general" = "General";
+"settings.launchAtLogin" = "Open at login";
+"settings.loginItemNeedsApproval" = "Approve the app in Login Items to finish.";
+"settings.matching" = "Layout for these displays";
+"settings.matchingHelp" = "This shortcut applies the layout that best fits the connected displays. A layout saved with these exact displays comes first.";
+"settings.openLoginItems" = "Open Login Items";
+"settings.permissions" = "Permissions";
+"settings.restoreBackup" = "Restore from Backup…";
+"settings.restoreConfirm" = "Restore";
+"settings.restoreConfirmMessage" = "Your layouts will be replaced with the %2$ld layouts saved on %1$@. Your current layouts are backed up first, so you can switch back from the same menu.";
+"settings.restoreConfirmTitle" = "Restore layouts from this backup?";
+"settings.showBackups" = "Show Backups";
+"settings.showInFinder" = "Show in Finder";
+"settings.title" = "Settings";
+"settings.updates" = "Updates";
+"settings.updatesManual" = "Automatic updates are unavailable in this build.";
+"settings.version" = "Version";
+
+/* Shortcuts */
+"shortcut.clear" = "Remove shortcut";
+"shortcut.invalid" = "Include ⌘ or ⌃ (or use a function key) so the shortcut doesn’t interfere with typing.";
+"shortcut.none" = "Record Shortcut";
+"shortcut.recordHelp" = "Click, then press the key combination. Esc cancels, Delete removes.";
+"shortcut.recording" = "Press keys…";
+"shortcut.takenBySystem" = "Another app already uses this shortcut, so it won’t work here. Choose a different one.";
+"shortcut.usedBy" = "Already used by “%@”.";
+"shortcut.usedByMatching" = "Already used by “Layout for these displays”.";
+
+/* Menu bar status line */
+"status.applied" = "“%@” applied";
+"status.appliedWithProblems" = "Applied with %ld issues";
+"status.autoApplied" = "Displays changed: “%@” applied";
+"status.applying" = "Applying…";
+"status.displayMismatch" = "“%@” doesn’t fit these displays";
+"status.needsAccessibility" = "Needs Accessibility access";
+"status.noLayouts" = "Save a layout to get started";
+"status.noMatchingLayout" = "No layout fits these displays";
+"status.ready" = "Ready";
+"status.undone" = "“%@” undone";
+"status.undoneWithProblems" = "Undone with %ld issues";
+
+/* Manager header & sidebar */
+"sidebar.contents" = "%1$ld apps · %2$ld displays";
+"sidebar.needsDisplays" = "Needs %ld displays";
+"sidebar.doesNotFit" = "Doesn’t fit the connected displays";
+"detail.mismatchTitle" = "Needs %1$ld displays — %2$ld connected";
+"detail.mismatchMessage" = "This layout won’t be applied until the displays match.";
+"detail.updatedJustNow" = "just now";
+"detail.updatedOn" = "Updated %@";
+"detail.replaceWithWindows" = "Replace with Open Windows…";
+"detail.replaceConfirmTitle" = "Replace “%@” with the windows open now?";
+"detail.replaceConfirmMessage" = "Its apps and window positions will be overwritten. The current version is saved to Backups first, so you can restore it from Settings.";
+"detail.replace" = "Replace";
+
+/* Preview & app list */
+"placement.bottomHalf" = "Bottom half";
+"placement.bottomLeftQuarter" = "Bottom-left quarter";
+"placement.bottomRightQuarter" = "Bottom-right quarter";
+"placement.centerThird" = "Center third";
+"placement.custom" = "Custom size";
+"placement.fullScreen" = "Full screen";
+"placement.leftHalf" = "Left half";
+"placement.leftThird" = "Left third";
+"placement.leftTwoThirds" = "Left two-thirds";
+"placement.rightHalf" = "Right half";
+"placement.rightThird" = "Right third";
+"placement.rightTwoThirds" = "Right two-thirds";
+"placement.topHalf" = "Top half";
+"placement.topLeftQuarter" = "Top-left quarter";
+"placement.topRightQuarter" = "Top-right quarter";
+
+/* Settings */
+"settings.automationApply" = "Applies the layout with this name.";
+"settings.automationApplyMatching" = "Applies the layout that fits the connected displays.";
+"settings.automationSave" = "Opens the window to save the current layout.";
+"settings.automationUndo" = "Takes back the last applied layout.";
+"settings.backups" = "Backups";
+"settings.backupsFolder" = "Backups folder";
+"settings.copyURL" = "Copy URL";
+"settings.diagnostics" = "Diagnostic info";
+"settings.exportRow" = "Save all layouts to a file";
+"settings.importRow" = "Add layouts from a file";
+"settings.layoutsFile" = "Layouts file";
+"settings.matchingShortcut" = "Shortcut";
+"settings.restoreRow" = "Go back to an earlier version";
+"settings.support" = "Support";
+
+/* Main window */
+"settings.displays" = "Displays";
+"settings.about" = "About";
+"sidebar.search" = "Search";
+"sidebar.noResults" = "No Results";
+"about.supportDevelopment" = "Support development";

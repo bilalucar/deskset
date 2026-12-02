@@ -1,0 +1,33 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+*.xcodeproj/xcuserdata/
+
+# Local Claude configuration
+.claude/
+.claude.json
+CLAUDE.local.md
+.mcp.json
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.p8
+*.pem
+*.key
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+
+# Real user layouts (exports, store, backups and recovery copies)
+*.deskset
+layouts.json
+layouts-*.json
+layouts*.corrupt-*.json
