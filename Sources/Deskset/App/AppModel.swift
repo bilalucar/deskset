@@ -358,8 +358,10 @@ final class AppModel: ObservableObject {
         guard !isApplying else { return }
         guard let layout = store.layout(id: id) else { return }
         guard refuseIfDisplaysDiffer(layout) == false else { return }
-        // Captured before anything moves, so "Undo" can put it all back.
-        undoHistory.record(capture.capture(), beforeApplying: layout.name)
+        // Undo restores the apps this apply can move, leaving other windows alone.
+        let affectedApps = Set(layout.applications.map(\.bundleIdentifier))
+        let beforeApply = capture.capture().includingApplications(affectedApps)
+        undoHistory.record(beforeApply, beforeApplying: layout.name)
         isApplying = true
         applyingLayoutID = id
         banner = Banner(kind: .info, message: L("banner.applying", layout.name))
@@ -464,10 +466,9 @@ final class AppModel: ObservableObject {
     }
 
     @discardableResult
-    func saveNewLayout(name: String, snapshot: SavedWorkspaceLayout? = nil) -> Bool {
+    func saveNewLayout(name: String, snapshot: SavedWorkspaceLayout) -> Bool {
         // Windows are mid-move while a layout is applied.
         guard !isApplying else { return false }
-        let snapshot = snapshot ?? capture.capture(name: name)
         guard !snapshot.applications.isEmpty else {
             banner = Banner(kind: .error, message: L("banner.nothingToSave"))
             return false

@@ -55,6 +55,7 @@ and has no Apple notarization.
 1. Download `Deskset-<version>.dmg` from the
    [latest release](https://github.com/bilalucar/deskset/releases/latest).
 2. Open the DMG, drag **Deskset** to **Applications**, and open it from there.
+   If dragging fails, copy and paste the app into **Applications** in Finder.
 3. Follow the welcome guide to allow **Accessibility** access.
 4. In **System Settings → Desktop & Dock → Mission Control**:
    - turn **on** "Displays have separate Spaces" (log out and back in for it
@@ -74,6 +75,10 @@ The release includes a SHA-256 file for checking the download. You can also
 2. Menu bar icon → **Save Current Layout…** and give it a name.
 3. Record a shortcut for it in **Manage Layouts…**.
 4. Press the shortcut, or pick the layout from the menu, at any time.
+
+In v1.0.0, the capture includes all detected apps. To keep a subset, open
+the saved layout, then use **Apps → ⋯ → Remove from Layout** on each app
+you want to exclude before applying it.
 
 Example: put your editor on the main display and a browser on the second one,
 save that as "Coding", and assign ⌃⌥⌘1.

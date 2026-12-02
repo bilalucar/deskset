@@ -113,11 +113,13 @@
 "menu.undoUnavailable" = "Undo Last Layout";
 
 /* New layout */
-"new.captured" = "%ld apps captured from your open windows:";
+"new.applications" = "Apps to Include";
+"new.clearSelection" = "Clear Selection";
 "new.defaultName" = "My Layout";
-"new.message" = "Everything that’s open now is captured: which display and desktop each app is on, and its window size.";
+"new.message" = "Choose the apps to include. Deskset saves their display, desktop, and window size and position.";
 "new.namePlaceholder" = "Layout name";
 "new.recapture" = "Capture Again";
+"new.selectAll" = "Select All";
 "new.title" = "Save Current Layout";
 
 /* Onboarding */
@@ -133,11 +135,11 @@
 "onboarding.feature2" = "One global shortcut per layout";
 "onboarding.feature3" = "Private and offline: your data stays on this Mac";
 "onboarding.finish" = "Get Started";
-"onboarding.firstLayoutMessage" = "Arrange your apps the way you like to work: put each one on its display and desktop and size the windows. Then save it here.";
+"onboarding.firstLayoutMessage" = "Arrange your windows, then choose the apps you want to include in your first layout.";
 "onboarding.firstLayoutTitle" = "Save your first layout";
 "onboarding.missionControlMessage" = "To put apps on the right desktop every time, change two Mission Control settings in System Settings → Desktop & Dock.";
 "onboarding.missionControlTitle" = "Keep desktops in order";
-"onboarding.saveNow" = "Save Layout";
+"onboarding.saveNow" = "Choose Apps…";
 "onboarding.skip" = "Skip";
 "onboarding.welcomeMessage" = "Your perfect workspace, one shortcut away.";
 "onboarding.welcomeTitle" = "Welcome to %@";

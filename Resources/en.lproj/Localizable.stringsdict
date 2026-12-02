@@ -211,22 +211,6 @@
 			<string>%ld Displays</string>
 		</dict>
 	</dict>
-	<key>new.captured</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@apps@ captured from your open windows:</string>
-		<key>apps</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>ld</string>
-			<key>one</key>
-			<string>%ld app</string>
-			<key>other</key>
-			<string>%ld apps</string>
-		</dict>
-	</dict>
 	<key>settings.backupItem</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
