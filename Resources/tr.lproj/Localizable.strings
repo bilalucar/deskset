@@ -113,11 +113,13 @@
 "menu.undoUnavailable" = "Son Düzeni Geri Al";
 
 /* Yeni düzen */
-"new.captured" = "Açık pencerelerinizde %ld uygulama bulundu:";
+"new.applications" = "Düzene Eklenecek Uygulamalar";
+"new.clearSelection" = "Seçimi Temizle";
 "new.defaultName" = "Düzenim";
-"new.message" = "Şu anda açık olan her şey kaydedilir: her uygulamanın hangi ekranda ve masaüstünde olduğu ve pencere boyutu.";
+"new.message" = "Düzene eklenecek uygulamaları seçin. Deskset ekranı, masaüstünü, pencere boyutunu ve konumunu kaydeder.";
 "new.namePlaceholder" = "Düzen adı";
 "new.recapture" = "Yeniden Tara";
+"new.selectAll" = "Tümünü Seç";
 "new.title" = "Mevcut Düzeni Kaydet";
 
 /* İlk açılış */
@@ -133,11 +135,11 @@
 "onboarding.feature2" = "Her düzene her yerden çalışan bir kısayol";
 "onboarding.feature3" = "Özel ve çevrimdışı; verileriniz bu Mac’te kalır";
 "onboarding.finish" = "Başla";
-"onboarding.firstLayoutMessage" = "Uygulamalarınızı çalışmayı sevdiğiniz şekilde yerleştirin: her birini kendi ekranına ve masaüstüne koyup pencereleri boyutlandırın. Sonra buradan kaydedin.";
+"onboarding.firstLayoutMessage" = "Pencerelerinizi yerleştirin, ardından ilk düzeninize eklemek istediğiniz uygulamaları seçin.";
 "onboarding.firstLayoutTitle" = "İlk düzeninizi kaydedin";
 "onboarding.missionControlMessage" = "Uygulamaların her seferinde doğru masaüstüne gitmesi için Sistem Ayarları → Masaüstü ve Dock’taki iki Mission Control ayarını değiştirin.";
 "onboarding.missionControlTitle" = "Masaüstlerini sıralı tutun";
-"onboarding.saveNow" = "Düzeni Kaydet";
+"onboarding.saveNow" = "Uygulamaları Seç…";
 "onboarding.skip" = "Atla";
 "onboarding.welcomeMessage" = "Mükemmel çalışma alanınız bir kısayol uzağınızda.";
 "onboarding.welcomeTitle" = "%@ uygulamasına hoş geldiniz";

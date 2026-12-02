@@ -457,6 +457,19 @@ struct NewLayoutSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
     @State private var snapshot: SavedWorkspaceLayout?
+    @State private var includedApps: Set<String> = []
+    @State private var hasCustomizedSelection = false
+    @State private var saveError: String?
+
+    private var selectedLayout: SavedWorkspaceLayout? {
+        snapshot?.includingApplications(includedApps)
+    }
+
+    private var canSave: Bool {
+        !model.isApplying
+            && !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !includedApps.isEmpty
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -476,13 +489,23 @@ struct NewLayoutSheet: View {
                     Label(L("banner.nothingToSave"), systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.orange)
                 } else {
-                    Text(L("new.captured", snapshot.applications.count))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    LayoutPreviewView(layout: snapshot)
+                    applicationSelection(snapshot)
+                    Divider()
+                    if let selectedLayout {
+                        ScrollView {
+                            LayoutPreviewView(layout: selectedLayout)
+                        }
+                        .frame(height: 190)
+                    }
                 }
             } else {
                 ProgressView().frame(maxWidth: .infinity)
+            }
+
+            if let saveError {
+                Text(saveError)
+                    .font(.callout)
+                    .foregroundStyle(.red)
             }
 
             HStack {
@@ -492,8 +515,7 @@ struct NewLayoutSheet: View {
                     .keyboardShortcut(.cancelAction)
                 Button(L("common.save"), action: save)
                     .keyboardShortcut(.defaultAction)
-                    .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty
-                        || snapshot?.applications.isEmpty != false)
+                    .disabled(!canSave)
             }
         }
         .padding(20)
@@ -504,15 +526,65 @@ struct NewLayoutSheet: View {
         }
     }
 
+    private func applicationSelection(_ snapshot: SavedWorkspaceLayout) -> some View {
+        let capturedApps = Set(snapshot.applications.map(\.bundleIdentifier))
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(L("new.applications")).font(.headline)
+                Spacer()
+                Button(L("new.selectAll")) {
+                    includedApps = capturedApps
+                    hasCustomizedSelection = false
+                }
+                .disabled(includedApps == capturedApps)
+                Button(L("new.clearSelection")) {
+                    includedApps.removeAll()
+                    hasCustomizedSelection = true
+                }
+                .disabled(includedApps.isEmpty)
+            }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 6) {
+                    ForEach(snapshot.applications, id: \.bundleIdentifier) { app in
+                        Toggle(app.applicationName, isOn: included(app.bundleIdentifier, among: capturedApps))
+                            .toggleStyle(.checkbox)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .frame(height: min(CGFloat(snapshot.applications.count) * 24, 120))
+        }
+    }
+
     private func capture() {
-        snapshot = model.captureCurrent()
+        let newSnapshot = model.captureCurrent()
+        let capturedApps = Set(newSnapshot.applications.map(\.bundleIdentifier))
+        includedApps = hasCustomizedSelection ? includedApps.intersection(capturedApps) : capturedApps
+        saveError = nil
+        snapshot = newSnapshot
+    }
+
+    private func included(_ bundleIdentifier: String, among capturedApps: Set<String>) -> Binding<Bool> {
+        Binding(
+            get: { includedApps.contains(bundleIdentifier) },
+            set: { isIncluded in
+                if isIncluded {
+                    includedApps.insert(bundleIdentifier)
+                } else {
+                    includedApps.remove(bundleIdentifier)
+                }
+                hasCustomizedSelection = includedApps != capturedApps
+            }
+        )
     }
 
     private func save() {
-        guard let snapshot, !snapshot.applications.isEmpty else { return }
+        guard canSave, let snapshot = selectedLayout else { return }
         if model.saveNewLayout(name: name, snapshot: snapshot) {
             onSaved()
             dismiss()
+        } else {
+            saveError = model.banner?.message
         }
     }
 }

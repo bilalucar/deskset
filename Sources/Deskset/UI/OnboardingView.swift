@@ -8,7 +8,7 @@ struct OnboardingView: View {
 
     @EnvironmentObject private var model: AppModel
     @State private var flow = OnboardingFlow()
-    @State private var layoutName = ""
+    @State private var showingNewLayout = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -32,9 +32,11 @@ struct OnboardingView: View {
                 .padding(.vertical, 14)
         }
         .frame(width: 620, height: 520)
+        .sheet(isPresented: $showingNewLayout) {
+            NewLayoutSheet(onSaved: advance).environmentObject(model)
+        }
         .onAppear {
             model.refreshEnvironment()
-            layoutName = model.store.uniqueName(startingWith: L("new.defaultName"))
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             model.refreshEnvironment()
@@ -119,19 +121,10 @@ struct OnboardingView: View {
             title: L("onboarding.firstLayoutTitle"),
             message: L("onboarding.firstLayoutMessage")
         ) {
-            HStack {
-                TextField(L("new.namePlaceholder"), text: $layoutName)
-                    .textFieldStyle(.roundedBorder)
-                    .onSubmit(saveFirstLayout)
-                Button(L("onboarding.saveNow"), action: saveFirstLayout)
-                    .buttonStyle(.borderedProminent)
-                    .disabled(layoutName.trimmingCharacters(in: .whitespaces).isEmpty)
+            Button(L("onboarding.saveNow")) {
+                showingNewLayout = true
             }
-            if let banner = model.banner, banner.kind == .error {
-                Text(banner.message)
-                    .font(.caption)
-                    .foregroundStyle(.red)
-            }
+            .buttonStyle(.borderedProminent)
         }
     }
 
@@ -234,12 +227,6 @@ struct OnboardingView: View {
             unmetRequirements: model.unmetRequirements,
             hasLayouts: !model.layouts.isEmpty
         )
-    }
-
-    private func saveFirstLayout() {
-        if model.saveNewLayout(name: layoutName) {
-            advance()
-        }
     }
 
     private func finish() {
