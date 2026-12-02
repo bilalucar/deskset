@@ -4,7 +4,7 @@ Pencere düzenlerinizi birden çok ekran ve macOS masaüstü (Space) genelinde
 kaydedin, tek kısayolla geri getirin. macOS 13 ve sonrası için ücretsiz, açık
 kaynaklı bir menü çubuğu uygulaması.
 
-[Son sürüm](https://github.com/bilalucar/deskset/releases/latest) · [Kurulum](#kurulum) · [Kullanım](#kullanım) ·
+[macOS için indir](https://github.com/bilalucar/deskset/releases/latest) · [Kurulum](#kurulum) · [Kullanım](#kullanım) ·
 [Kaynaktan derleme](#kaynaktan-derleme) · [Gizlilik (İngilizce)](../PRIVACY.md) ·
 [MIT Lisansı](../LICENSE) · [English](../README.md)
 
@@ -37,15 +37,12 @@ zaman geri getirin.
 
 ## Kurulum
 
-[Son sürümde](https://github.com/bilalucar/deskset/releases/latest) kaynak kod
-arşivleri var. Deskset'i kurmak için kendi Mac'inizde derleyin.
+Evrensel DMG, Apple silicon ve Intel Mac'leri destekler. Yerel (ad hoc)
+imzalıdır ve Apple noter onayı yoktur.
 
-1. Kaynak kodu edinin, Terminal'i deponun kök klasöründe açıp çalıştırın:
-   ```sh
-   ARCHS=native ./scripts/build-app.sh
-   ```
-   Gereksinimler için [Kaynaktan derleme](#kaynaktan-derleme) bölümüne bakın.
-2. `dist/Deskset.app` uygulamasını **Uygulamalar** klasörüne taşıyıp açın.
+1. [Son sürümden](https://github.com/bilalucar/deskset/releases/latest)
+   `Deskset-<sürüm>.dmg` dosyasını indirin.
+2. DMG'yi açın, **Deskset**'i **Uygulamalar** klasörüne sürükleyin ve oradan açın.
 3. Karşılama rehberini izleyerek **Erişilebilirlik** iznini verin.
 4. **Sistem Ayarları → Masaüstü ve Dock → Mission Control** altında:
    - "Ekranların ayrı Space'leri olsun" **açık** olmalı (geçerli olması için
@@ -53,10 +50,12 @@ arşivleri var. Deskset'i kurmak için kendi Mac'inizde derleyin.
    - "Space'leri son kullanıma göre otomatik olarak yeniden düzenle" **kapalı**
      olmalı.
 
-macOS Gatekeeper, noter onayı olmayan indirilmiş bir kopyayı engelleyebilir.
-Açıp açmamaya karar vermeden önce Apple'ın
-[Mac'te uygulamaları güvenle açma](https://support.apple.com/en-us/102445)
-sayfasını (İngilizce) okuyun.
+Gatekeeper ilk açılışı engellerse DMG'yi bu depodan indirdiğinizi doğrulayın.
+macOS, **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünde **Yine de Aç**
+seçeneğini sunabilir. [Apple'ın ilk açılış rehberi](https://support.apple.com/en-us/102445)
+
+İndirilen dosyayı doğrulamak için sürüm sayfasında SHA-256 dosyası var.
+Deskset'i [kaynaktan da derleyebilirsiniz](#kaynaktan-derleme).
 
 ## Kullanım
 
@@ -99,10 +98,11 @@ onayı için [Releasing](RELEASING.md), uygulamanın çalışma biçimi için
 
 ## Destek ve katkı
 
-Deskset'in bakımı gönüllü olarak yapılır. Yanıt, düzeltme veya belirli macOS
-sürümleriyle uyumluluk taahhüdü yoktur. Hata bildirimi ve değişiklikler için
-[Contributing](../CONTRIBUTING.md), güvenlik açığı bildirmeden önce
-[Security](../SECURITY.md) belgesini (İngilizce) okuyun.
+Sürümleri test ederek, belgeleri ve çevirileri iyileştirerek veya kod
+göndererek katkıda bulunabilirsiniz. [Katkı rehberine](../CONTRIBUTING.md)
+ve [yardım bekleyen işlere](https://github.com/bilalucar/deskset/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+göz atın. Projenin bakımı gönüllü olarak yapılır. Güvenlik açıklarını özel
+olarak bildirmek için [Security](../SECURITY.md) belgesini okuyun.
 
 [Derleme ve test sonuçlarını](https://github.com/bilalucar/deskset/actions) GitHub Actions’ta görebilirsiniz.
 

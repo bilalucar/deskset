@@ -14,14 +14,13 @@ The scripts use `/Applications/Xcode.app` by default. To use another copy:
 export DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer
 ```
 
-## Source-first release (no notarized build)
+## Universal DMG (ad hoc signed)
 
-Until a Developer ID signed and notarized DMG exists, publish source only: a
-tag and release notes that point to the build instructions in the
-[README](../README.md#install). Don't attach an ad-hoc DMG. The DMG that CI
-uploads is for checking the build, not for distribution.
+GitHub Releases distributes the universal DMG and its SHA-256 file. Use
+the artifacts from the successful CI run for the exact commit the release
+tag points to, or build them from a clean checkout of that commit.
 
-Run the release script anyway to check the tree:
+Run the release script for a local build.
 
 ```sh
 VERSION=1.0.0 BUILD_NUMBER=1 scripts/release.sh
@@ -97,10 +96,10 @@ results in the release notes. Only list what you actually tested.
 ## Publishing manually
 
 1. Create a **draft** GitHub Release for the tag that matches `CHANGELOG.md`.
-2. For a notarized release, attach the DMG and its `.sha256` file. For a
-   source-first release, attach neither.
-3. Download the attached files from the draft and repeat the checksum check.
-4. Review the notes, then publish by hand.
+2. Attach the verified DMG and its matching `.sha256` file.
+3. State the package's notarization status in the notes. For an ad hoc build,
+   link to the [first-launch instructions](../README.md#install).
+4. Download the attached files and repeat the checksum check before publishing.
 
 ## Enabling automatic updates (Sparkle)
 
@@ -143,7 +142,6 @@ to it.
 - [ ] `CHANGELOG.md` updated
 - [ ] Bumped `BUILD_NUMBER` (must always increase)
 - [ ] CI passes on the commit being released
-- [ ] `scripts/release.sh` passes from a clean checkout (tests, both
-      localization checks, DMG verification); Xcode version noted
-- [ ] If publishing a DMG: it is notarized and passed the smoke checks above
+- [ ] DMG and SHA-256 file come from the tagged commit and match
+- [ ] DMG smoke-test results and notarization status are recorded
 - [ ] Draft release reviewed and published manually

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bilalucar/deskset/releases/latest">Latest release</a> ·
+  <a href="https://github.com/bilalucar/deskset/releases/latest"><strong>Download for macOS</strong></a> ·
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
   <a href="#build-from-source">Build</a> ·
@@ -49,24 +49,24 @@ whenever you need it.
 
 ## Install
 
-The [latest release](https://github.com/bilalucar/deskset/releases/latest) provides source archives.
-Build it on your own Mac to install Deskset.
+The universal DMG supports Apple silicon and Intel Macs. It is ad hoc signed
+and has no Apple notarization.
 
-1. Get the source, open Terminal in the repository root and run:
-   ```sh
-   ARCHS=native ./scripts/build-app.sh
-   ```
-   See [Build from source](#build-from-source) for requirements.
-2. Move `dist/Deskset.app` to **Applications** and open it.
+1. Download `Deskset-<version>.dmg` from the
+   [latest release](https://github.com/bilalucar/deskset/releases/latest).
+2. Open the DMG, drag **Deskset** to **Applications**, and open it from there.
 3. Follow the welcome guide to allow **Accessibility** access.
 4. In **System Settings → Desktop & Dock → Mission Control**:
    - turn **on** "Displays have separate Spaces" (log out and back in for it
      to take effect),
    - turn **off** "Automatically rearrange Spaces based on most recent use".
 
-macOS Gatekeeper may block a downloaded copy that isn't notarized. Read
-Apple's guide, [Safely open apps on your Mac](https://support.apple.com/en-us/102445),
-before deciding whether to open one.
+If Gatekeeper blocks the first launch, verify you downloaded the DMG from this
+repository. macOS may then offer **Open Anyway** under **System Settings →
+Privacy & Security**. See [Apple’s first-launch guide](https://support.apple.com/en-us/102445).
+
+The release includes a SHA-256 file for checking the download. You can also
+[build Deskset from source](#build-from-source).
 
 ## Use
 
@@ -109,10 +109,11 @@ These builds are ad-hoc signed and not notarized. See
 
 ## Support and contributing
 
-Deskset is maintained by volunteers. There is no commitment to respond, fix
-issues or support particular macOS versions. See
-[Contributing](CONTRIBUTING.md) for bug reports and changes, and
-[Security](SECURITY.md) before reporting a vulnerability.
+Test a release, improve the docs or translations, or send a code change.
+See [Contributing](CONTRIBUTING.md) and browse
+[issues looking for help](https://github.com/bilalucar/deskset/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+Deskset is maintained by volunteers. See [Security](SECURITY.md) for private
+vulnerability reporting.
 
 See the [build and test results](https://github.com/bilalucar/deskset/actions) in GitHub Actions.
 
