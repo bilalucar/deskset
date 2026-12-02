@@ -4,9 +4,11 @@ Pencere düzenlerinizi birden çok ekran ve macOS masaüstü (Space) genelinde
 kaydedin, tek kısayolla geri getirin. macOS 13 ve sonrası için ücretsiz, açık
 kaynaklı bir menü çubuğu uygulaması.
 
-[Kurulum](#kurulum) · [Kullanım](#kullanım) ·
+[Son sürüm](https://github.com/bilalucar/deskset/releases/latest) · [Kurulum](#kurulum) · [Kullanım](#kullanım) ·
 [Kaynaktan derleme](#kaynaktan-derleme) · [Gizlilik (İngilizce)](../PRIVACY.md) ·
 [MIT Lisansı](../LICENSE) · [English](../README.md)
+
+![Deskset düzen yöneticisinde iki macOS masaüstüne yayılan örnek Kodlama düzeni](images/layout-manager.png)
 
 ## Özellikler
 
@@ -35,8 +37,8 @@ zaman geri getirin.
 
 ## Kurulum
 
-Henüz noter onaylı (notarized) bir indirme yok. Olana kadar önerilen yöntem,
-Deskset'i kendi Mac'inizde derlemektir:
+[Son sürümde](https://github.com/bilalucar/deskset/releases/latest) kaynak kod
+arşivleri var. Deskset'i kurmak için kendi Mac'inizde derleyin.
 
 1. Kaynak kodu edinin, Terminal'i deponun kök klasöründe açıp çalıştırın:
    ```sh

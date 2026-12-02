@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/bilalucar/deskset/releases/latest">Latest release</a> ·
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
   <a href="#build-from-source">Build</a> ·
@@ -19,6 +20,8 @@
 </p>
 
 ---
+
+![Deskset layout manager showing a sample Coding layout across two macOS desktops](docs/images/layout-manager.png)
 
 ## What it does
 
@@ -46,8 +49,8 @@ whenever you need it.
 
 ## Install
 
-There is no notarized download yet. Until there is, the recommended way to
-install Deskset is to build it on your own Mac:
+The [latest release](https://github.com/bilalucar/deskset/releases/latest) provides source archives.
+Build it on your own Mac to install Deskset.
 
 1. Get the source, open Terminal in the repository root and run:
    ```sh
