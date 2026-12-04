@@ -78,6 +78,22 @@ The release includes a SHA-256 file for checking the download. You can also
 Example: put your editor on the main display and a browser on the second one,
 save that as "Coding", and assign ⌃⌥⌘1.
 
+### Apply a layout from Apple Shortcuts
+
+1. Save a layout named **Coding** in Deskset.
+2. Open the **Shortcuts** app and create a new shortcut.
+3. Search for and add the **Open URL** action.
+4. Enter `deskset://apply?name=Coding` in the URL field.
+5. Click **Run** to apply the layout, or add the shortcut to the menu bar,
+   Dock, or a keyboard shortcut from Shortcuts.
+
+For a layout whose name contains spaces, percent-encode the name. For example,
+**Coding with Spaces** uses:
+
+```text
+deskset://apply?name=Coding%20with%20Spaces
+```
+
 ## Permissions and limitations
 
 - **Accessibility** is required to move and resize other apps' windows and to
