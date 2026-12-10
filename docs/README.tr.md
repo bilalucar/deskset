@@ -67,6 +67,27 @@ Deskset'i [kaynaktan da derleyebilirsiniz](#kaynaktan-derleme).
 Örnek: Editörü ana ekrana, tarayıcıyı ikinci ekrana yerleştirin, "Kodlama"
 adıyla kaydedin ve ⌃⌥⌘1 kısayolunu atayın.
 
+### Kestirmeler ile düzen uygulama
+
+1. Deskset'te **Kodlama** adında bir düzen kaydedin.
+2. **Kestirmeler** uygulamasını açın ve yeni bir kestirme oluşturun.
+3. **URL'leri Aç** eylemini aratıp ekleyin.
+4. URL alanına `deskset://apply?name=Kodlama` yazın.
+5. Düzeni uygulamak için **Çalıştır**'a tıklayın. Dilerseniz kestirmeyi
+   Kestirmeler'den menü çubuğuna, Dock'a ya da bir klavye kısayoluna ekleyin.
+
+Adında boşluk olan bir düzen için boşlukları `%20` ile yazın. Örneğin
+**Kodlama Modu** düzeni için:
+
+```text
+deskset://apply?name=Kodlama%20Modu
+```
+
+Ç, ş, ı gibi Türkçe harfler de kodlanır: **Derin Çalışma** düzeni
+`deskset://apply?name=Derin%20%C3%87al%C4%B1%C5%9Fma` olur. Adresi elle
+yazmak yerine düzeni **Düzenleri Yönet…** penceresinde seçin, ardından
+Deskset ayarlarındaki **Otomasyon** bölümünden hazır adresi kopyalayın.
+
 ## İzinler ve sınırlamalar
 
 - **Erişilebilirlik** izni, diğer uygulamaların pencerelerini taşıyıp
