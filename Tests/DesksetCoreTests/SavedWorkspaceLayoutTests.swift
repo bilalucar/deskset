@@ -56,6 +56,25 @@ final class SavedWorkspaceLayoutTests: XCTestCase {
         XCTAssertEqual(NormalizedRect(frame: original, in: screen).frame(in: screen), original)
     }
 
+    func testIncludingApplicationsKeepsOnlySelectedWindowsAndPreservesDisplayConfiguration() {
+        let editor = Fixtures.app("Editor", space: 1)
+        let terminal = Fixtures.app("Terminal", screen: 1, launchIfNeeded: false)
+        let layout = SavedWorkspaceLayout(
+            name: "Focus",
+            applications: [editor, Fixtures.app("Browser"), terminal],
+            activeSpaces: [SavedActiveSpace(screenIndex: 0, displayIdentifier: "Laptop", spaceIndex: 1)],
+            displays: [
+                SavedDisplay(identifier: "Laptop", isBuiltIn: true),
+                SavedDisplay(identifier: "External", isBuiltIn: false)
+            ]
+        )
+
+        var expected = layout
+        expected.applications = [editor, terminal]
+        XCTAssertEqual(layout.includingApplications([terminal.bundleIdentifier, editor.bundleIdentifier]), expected)
+        XCTAssertTrue(layout.includingApplications([]).applications.isEmpty)
+    }
+
     func testGroupsAreOrderedByScreenThenDesktopThenPosition() {
         let layout = SavedWorkspaceLayout(
             name: "Mixed",

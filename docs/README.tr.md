@@ -43,6 +43,7 @@ imzalıdır ve Apple noter onayı yoktur.
 1. [Son sürümden](https://github.com/bilalucar/deskset/releases/latest)
    `Deskset-<sürüm>.dmg` dosyasını indirin.
 2. DMG'yi açın, **Deskset**'i **Uygulamalar** klasörüne sürükleyin ve oradan açın.
+   Sürükleme çalışmazsa Finder'da uygulamayı kopyalayıp bu klasöre yapıştırın.
 3. Karşılama rehberini izleyerek **Erişilebilirlik** iznini verin.
 4. **Sistem Ayarları → Masaüstü ve Dock → Mission Control** altında:
    - "Ekranların ayrı Space'leri olsun" **açık** olmalı (geçerli olması için
@@ -63,6 +64,10 @@ Deskset'i [kaynaktan da derleyebilirsiniz](#kaynaktan-derleme).
 2. Menü çubuğu simgesi → **Mevcut Düzeni Kaydet…** ve bir ad verin.
 3. **Düzenleri Yönet…** penceresinden düzene kısayol atayın.
 4. İstediğiniz zaman kısayola basın ya da menüden düzeni seçin.
+
+v1.0.0, algıladığı tüm uygulamaları düzene ekler. Yalnızca belirli uygulamaları
+tutmak için kaydedilen düzende **Uygulamalar → ⋯ → Düzenden Çıkar** seçeneğini
+kullanın. Ardından düzeni uygulayın.
 
 Örnek: Editörü ana ekrana, tarayıcıyı ikinci ekrana yerleştirin, "Kodlama"
 adıyla kaydedin ve ⌃⌥⌘1 kısayolunu atayın.

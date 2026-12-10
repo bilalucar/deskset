@@ -109,6 +109,13 @@ public struct SavedWorkspaceLayout: Codable, Equatable, Identifiable, Sendable {
         displays = try container.decodeIfPresent([SavedDisplay].self, forKey: .displays) ?? []
     }
 
+    /// Keep the capture's display configuration and the selected apps' geometry.
+    public func includingApplications(_ bundleIdentifiers: Set<String>) -> SavedWorkspaceLayout {
+        var layout = self
+        layout.applications = applications.filter { bundleIdentifiers.contains($0.bundleIdentifier) }
+        return layout
+    }
+
     /// Number of distinct displays the layout touches.
     public var screenCount: Int {
         Set(applications.map(\.screenIndex)).count

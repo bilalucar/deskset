@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Choose which apps to save in a layout. The preview updates as you change
+  the selection, including when saving your first layout during onboarding.
+- Undo restores windows belonging to the apps in the applied layout.
+
 ## 1.0.0 (2026-12-02)
 
 First public release as **Deskset**.
