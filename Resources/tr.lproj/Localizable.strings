@@ -122,6 +122,9 @@
 "new.selectAll" = "Tümünü Seç";
 "new.title" = "Mevcut Düzeni Kaydet";
 
+/* Düzeni değiştir */
+"replace.message" = "Bu düzende kalacak açık uygulamaları seçin. Şu an açık olmayan uygulamalar kayıtlı konumlarını korur. Şu anki hali önce yedeklenir; Ayarlar’dan geri yükleyebilirsiniz.";
+
 /* İlk açılış */
 "onboarding.accessibilityGranted" = "İzin verildi. Her şey hazır.";
 "onboarding.accessibilityHint" = "İzin Ver’e tıklayın, ardından açılan listede %@ seçeneğini açın.";
@@ -242,7 +245,6 @@
 "detail.updatedOn" = "Güncelleme: %@";
 "detail.replaceWithWindows" = "Açık Pencerelerle Değiştir…";
 "detail.replaceConfirmTitle" = "“%@” şu an açık pencerelerle değiştirilsin mi?";
-"detail.replaceConfirmMessage" = "Uygulamaları ve pencere konumları değiştirilecek. Şu anki hali önce yedeklenir; Ayarlar’dan geri yükleyebilirsiniz.";
 "detail.replace" = "Değiştir";
 
 /* Preview & app list */

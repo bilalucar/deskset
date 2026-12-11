@@ -73,18 +73,11 @@ struct MainWindowView: View {
         } message: {
             Text(L("manager.deleteConfirmMessage"))
         }
-        .confirmationDialog(
-            L("detail.replaceConfirmTitle", replacingName),
-            isPresented: Binding(get: { replacingID != nil }, set: { if !$0 { replacingID = nil } }),
-            titleVisibility: .visible
-        ) {
-            Button(L("detail.replace")) {
-                if let replacingID { model.updateFromCurrentWindows(id: replacingID) }
-                replacingID = nil
-            }
-            .disabled(model.isApplying)
-        } message: {
-            Text(L("detail.replaceConfirmMessage"))
+        .sheet(item: Binding(
+            get: { replacingID.flatMap { id in model.layouts.first { $0.id == id } } },
+            set: { replacingID = $0?.id }
+        )) { layout in
+            NewLayoutSheet(replacing: layout).environmentObject(model)
         }
         .onAppear(perform: consumeNewLayoutRequest)
         .onChange(of: model.pendingNewLayoutRequest) { _ in consumeNewLayoutRequest() }
@@ -92,10 +85,6 @@ struct MainWindowView: View {
 
     private var deletingName: String {
         name(of: deletingID)
-    }
-
-    private var replacingName: String {
-        name(of: replacingID)
     }
 
     private func name(of id: UUID?) -> String {
@@ -450,39 +439,48 @@ struct BannerView: View {
 
 // MARK: - Sheets
 
+/// Saves the open windows: as a new layout, or over `replacing`, whose apps
+/// start checked and, when not open, keep their saved position.
 struct NewLayoutSheet: View {
+    var replacing: SavedWorkspaceLayout?
     /// Runs after the layout is saved, e.g. to select it in the sidebar.
     var onSaved: () -> Void = {}
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
     @State private var snapshot: SavedWorkspaceLayout?
-    @State private var includedApps: Set<String> = []
-    @State private var hasCustomizedSelection = false
+    @State private var selection = ApplicationSelection()
     @State private var saveError: String?
 
     private var selectedLayout: SavedWorkspaceLayout? {
-        snapshot?.includingApplications(includedApps)
+        guard let snapshot else { return nil }
+        if let replacing {
+            return replacing.replacingWindows(with: snapshot, selected: selection.included)
+        }
+        return snapshot.includingApplications(selection.included)
     }
 
     private var canSave: Bool {
         !model.isApplying
-            && !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && !includedApps.isEmpty
+            && (replacing != nil || !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            && !selection.included.isEmpty
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(L("new.title"))
+            Text(replacing.map { L("detail.replaceConfirmTitle", $0.name) } ?? L("new.title"))
                 .font(.title3.weight(.semibold))
-            Text(L("new.message"))
+                .fixedSize(horizontal: false, vertical: true)
+            Text(replacing == nil ? L("new.message") : L("replace.message"))
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            TextField(L("new.namePlaceholder"), text: $name)
-                .textFieldStyle(.roundedBorder)
-                .onSubmit(save)
+            if replacing == nil {
+                TextField(L("new.namePlaceholder"), text: $name)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit(save)
+            }
 
             if let snapshot {
                 if snapshot.applications.isEmpty {
@@ -513,7 +511,7 @@ struct NewLayoutSheet: View {
                 Spacer()
                 Button(L("common.cancel")) { dismiss() }
                     .keyboardShortcut(.cancelAction)
-                Button(L("common.save"), action: save)
+                Button(replacing == nil ? L("common.save") : L("detail.replace"), action: save)
                     .keyboardShortcut(.defaultAction)
                     .disabled(!canSave)
             }
@@ -522,31 +520,27 @@ struct NewLayoutSheet: View {
         .frame(width: 560)
         .onAppear {
             name = model.store.uniqueName(startingWith: L("new.defaultName"))
+            selection = ApplicationSelection(
+                preferred: replacing.map { Set($0.applications.map(\.bundleIdentifier)) }
+            )
             capture()
         }
     }
 
     private func applicationSelection(_ snapshot: SavedWorkspaceLayout) -> some View {
-        let capturedApps = Set(snapshot.applications.map(\.bundleIdentifier))
-        return VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(L("new.applications")).font(.headline)
                 Spacer()
-                Button(L("new.selectAll")) {
-                    includedApps = capturedApps
-                    hasCustomizedSelection = false
-                }
-                .disabled(includedApps == capturedApps)
-                Button(L("new.clearSelection")) {
-                    includedApps.removeAll()
-                    hasCustomizedSelection = true
-                }
-                .disabled(includedApps.isEmpty)
+                Button(L("new.selectAll")) { selection.selectAll() }
+                    .disabled(selection.included == selection.captured)
+                Button(L("new.clearSelection")) { selection.clear() }
+                    .disabled(selection.included.isEmpty)
             }
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 6) {
                     ForEach(snapshot.applications, id: \.bundleIdentifier) { app in
-                        Toggle(app.applicationName, isOn: included(app.bundleIdentifier, among: capturedApps))
+                        Toggle(app.applicationName, isOn: included(app.bundleIdentifier))
                             .toggleStyle(.checkbox)
                     }
                 }
@@ -558,29 +552,23 @@ struct NewLayoutSheet: View {
 
     private func capture() {
         let newSnapshot = model.captureCurrent()
-        let capturedApps = Set(newSnapshot.applications.map(\.bundleIdentifier))
-        includedApps = hasCustomizedSelection ? includedApps.intersection(capturedApps) : capturedApps
+        selection.update(captured: Set(newSnapshot.applications.map(\.bundleIdentifier)))
         saveError = nil
         snapshot = newSnapshot
     }
 
-    private func included(_ bundleIdentifier: String, among capturedApps: Set<String>) -> Binding<Bool> {
+    private func included(_ bundleIdentifier: String) -> Binding<Bool> {
         Binding(
-            get: { includedApps.contains(bundleIdentifier) },
-            set: { isIncluded in
-                if isIncluded {
-                    includedApps.insert(bundleIdentifier)
-                } else {
-                    includedApps.remove(bundleIdentifier)
-                }
-                hasCustomizedSelection = includedApps != capturedApps
-            }
+            get: { selection.included.contains(bundleIdentifier) },
+            set: { selection.set(bundleIdentifier, included: $0) }
         )
     }
 
     private func save() {
-        guard canSave, let snapshot = selectedLayout else { return }
-        if model.saveNewLayout(name: name, snapshot: snapshot) {
+        guard canSave, let layout = selectedLayout else { return }
+        let saved = replacing.map { model.replaceWindows(of: $0.id, with: layout) }
+            ?? model.saveNewLayout(name: name, snapshot: layout)
+        if saved {
             onSaved()
             dismiss()
         } else {

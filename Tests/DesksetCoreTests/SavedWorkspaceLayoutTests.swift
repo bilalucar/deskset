@@ -75,6 +75,31 @@ final class SavedWorkspaceLayoutTests: XCTestCase {
         XCTAssertTrue(layout.includingApplications([]).applications.isEmpty)
     }
 
+    func testReplacingWindowsKeepsUnselectedOutAndClosedAppsInPlace() {
+        let layout = SavedWorkspaceLayout(
+            name: "Focus",
+            applications: [Fixtures.app("Editor"), Fixtures.app("Mail", space: 2), Fixtures.app("Notes")],
+            activeSpaces: [SavedActiveSpace(screenIndex: 0, displayIdentifier: "Old", spaceIndex: 2)],
+            displays: [SavedDisplay(identifier: "Old", isBuiltIn: true)]
+        )
+        let movedEditor = Fixtures.app("Editor", space: 1)
+        let capture = SavedWorkspaceLayout(
+            name: "snapshot",
+            applications: [movedEditor, Fixtures.app("Notes", space: 3), Fixtures.app("Browser")],
+            activeSpaces: [SavedActiveSpace(screenIndex: 0, displayIdentifier: "New", spaceIndex: 1)],
+            displays: [SavedDisplay(identifier: "New", isBuiltIn: true)]
+        )
+
+        // Notes is open but unchecked, Browser isn't part of the layout,
+        // and Mail is closed so it keeps its saved desktop.
+        let replaced = layout.replacingWindows(with: capture, selected: [movedEditor.bundleIdentifier])
+        XCTAssertEqual(replaced.id, layout.id)
+        XCTAssertEqual(replaced.name, "Focus")
+        XCTAssertEqual(replaced.applications, [movedEditor, Fixtures.app("Mail", space: 2)])
+        XCTAssertEqual(replaced.activeSpaces, capture.activeSpaces)
+        XCTAssertEqual(replaced.displays, capture.displays)
+    }
+
     func testGroupsAreOrderedByScreenThenDesktopThenPosition() {
         let layout = SavedWorkspaceLayout(
             name: "Mixed",

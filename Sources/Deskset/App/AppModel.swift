@@ -484,16 +484,24 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func updateFromCurrentWindows(id: UUID) {
-        guard !isApplying else { return }
-        let snapshot = capture.capture()
-        guard !snapshot.applications.isEmpty else {
+    /// Saves `replacement`, built in the save sheet from the layout and a
+    /// fresh capture, over the layout with this id.
+    @discardableResult
+    func replaceWindows(of id: UUID, with replacement: SavedWorkspaceLayout) -> Bool {
+        // Windows are mid-move while a layout is applied.
+        guard !isApplying else { return false }
+        guard !replacement.applications.isEmpty else {
             banner = Banner(kind: .error, message: L("banner.nothingToSave"))
-            return
+            return false
         }
-        perform {
-            let layout = try store.update(id: id, from: snapshot)
+        do {
+            let layout = try store.update(id: id, from: replacement)
+            reload(selecting: layout.id)
             banner = Banner(kind: .success, message: L("banner.updated", layout.name))
+            return true
+        } catch {
+            banner = Banner(kind: .error, message: describe(error))
+            return false
         }
     }
 
