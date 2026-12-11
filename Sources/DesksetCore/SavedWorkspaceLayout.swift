@@ -116,6 +116,22 @@ public struct SavedWorkspaceLayout: Codable, Equatable, Identifiable, Sendable {
         return layout
     }
 
+    /// This layout with its windows replaced from `capture`: the `selected`
+    /// apps take their captured position, and this layout's apps that aren't
+    /// open in `capture` keep their saved one.
+    public func replacingWindows(
+        with capture: SavedWorkspaceLayout,
+        selected bundleIdentifiers: Set<String>
+    ) -> SavedWorkspaceLayout {
+        let captured = Set(capture.applications.map(\.bundleIdentifier))
+        var layout = self
+        layout.applications = capture.includingApplications(bundleIdentifiers).applications
+            + applications.filter { !captured.contains($0.bundleIdentifier) }
+        layout.activeSpaces = capture.activeSpaces
+        layout.displays = capture.displays
+        return layout
+    }
+
     /// Number of distinct displays the layout touches.
     public var screenCount: Int {
         Set(applications.map(\.screenIndex)).count

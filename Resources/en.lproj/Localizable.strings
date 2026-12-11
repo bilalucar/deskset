@@ -122,6 +122,9 @@
 "new.selectAll" = "Select All";
 "new.title" = "Save Current Layout";
 
+/* Replace layout */
+"replace.message" = "Choose the open apps to keep in this layout. Apps that aren’t open now keep their saved position. The current version is saved to Backups first, so you can restore it from Settings.";
+
 /* Onboarding */
 "onboarding.accessibilityGranted" = "Access granted. You’re all set.";
 "onboarding.accessibilityHint" = "Click Allow, then turn on %@ in the list that opens.";
@@ -242,7 +245,6 @@
 "detail.updatedOn" = "Updated %@";
 "detail.replaceWithWindows" = "Replace with Open Windows…";
 "detail.replaceConfirmTitle" = "Replace “%@” with the windows open now?";
-"detail.replaceConfirmMessage" = "Its apps and window positions will be overwritten. The current version is saved to Backups first, so you can restore it from Settings.";
 "detail.replace" = "Replace";
 
 /* Preview & app list */
